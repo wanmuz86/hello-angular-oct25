@@ -1,0 +1,38 @@
+<app-header></app-header>
+
+<h1>Hello World</h1>
+<p>Welcome to my first Angular website</p>
+<!-- use {{}} to bring out the value UI - Interpolation -->
+<p>My name is {{name}}, I am {{age}} years old, 
+    I live in {{location}} , am I tired? {{tired}}</p>
+<hr/>
+<!-- @if and @else in angular -->
+ <!-- In older version of  angular , they use *ngIf -->
+@if (tired){
+<p>Let's take 5 minutes break</p>
+}
+@else {
+<p>Let's continue with the next topic</p>
+}
+<hr/>
+<p>The scores are {{scores}}</p>
+<!-- @for to go through an array in Angular/html file, 
+ previously using *ngFor -->
+<ul>
+    <!-- For each score in the array -->
+     <!-- for singular in plural - Best practice -->
+      <!-- track is for performance purposes, needs to be linked to id -->
+    @for(score of scores; track score){
+        <li>{{score}}</li>
+    }
+</ul>
+<hr>
+<h2>Counters</h2>
+<!-- Pass data from parent to child using [] -->
+<app-counter [max]="100" [min]="-100" [initialValue]="90" [counterName]="'Counter 100'"></app-counter>
+<app-counter [max]="20" [min]="-20" [initialValue]="10" [counterName]="'Funny counter'"></app-counter>
+<app-counter ></app-counter>
+<hr>
+<h2>Product Info section</h2>
+<app-product-list></app-product-list>
+<app-footer></app-footer>

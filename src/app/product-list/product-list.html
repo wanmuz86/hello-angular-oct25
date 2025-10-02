@@ -1,0 +1,11 @@
+<!-- addNewProduct is trigerred when it is emit from child, 
+ and it will call onAddNewProduct  method -->
+<app-create-product (addNewProduct)="onAddNewProduct($event)"></app-create-product>
+
+<!-- Add @if @else  to inform there is no product at the moment if products.length === 0-->
+<ul>
+    @for (product of products; track product.id) {
+        <li><app-product-item [currentProduct]="product" (deleteItem)="onDeleteItem($event)"></app-product-item></li>
+    }
+    
+</ul>

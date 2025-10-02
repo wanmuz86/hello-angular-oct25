@@ -1,0 +1,15 @@
+<div>
+    <h3>{{counterName}}</h3>
+    <h4>{{countValue}}</h4>
+    <!-- event binding () , (click)-->
+     <!-- property binding [] , hidden,disabled, src, href, alt-->
+      @if (countValue === min){
+        <p class="text-danger">Number cannot be less than {{min}}</p>
+      }
+      @if (countValue === max){
+        <p class="text-danger">Number cannot be more than {{ max }}</p>
+      }
+    <button (click)="increment()" [disabled]="countValue===max">Increment</button>
+    <button (click)="decrement()" [disabled]="countValue===min">Decrement</button>
+    <button (click)="reset()">Reset</button>
+</div>
